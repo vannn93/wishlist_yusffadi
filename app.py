@@ -1,7 +1,8 @@
 from flask import Flask, render_template, request, jsonify
 from pymongo import MongoClient
 
-client = MongoClient('mongodb://vania:yusuf123@ac-eg8bint-shard-00-00.jpxaltc.mongodb.net:27017,ac-eg8bint-shard-00-01.jpxaltc.mongodb.net:27017,ac-eg8bint-shard-00-02.jpxaltc.mongodb.net:27017/?ssl=true&replicaSet=atlas-blamiy-shard-0&authSource=admin&appName=Cluster0')
+mongodb_uri = MongoClient('mongodb://vania:yusuf123@ac-eg8bint-shard-00-00.jpxaltc.mongodb.net:27017,ac-eg8bint-shard-00-01.jpxaltc.mongodb.net:27017,ac-eg8bint-shard-00-02.jpxaltc.mongodb.net:27017/?ssl=true&replicaSet=atlas-blamiy-shard-0&authSource=admin&appName=Cluster0')
+client = MongoClient(mongodb_uri, tlsAllowInvalidCertificates=True, serverSelectionTimeoutMS=5000)
 db = client.dbvania
 collection = db.bucket_list
 
